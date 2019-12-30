@@ -1,33 +1,24 @@
 /*
   ==============================================================================
 
-   This file is part of the JUCE framework.
-   Copyright (c) Raw Material Software Limited
+   This file is part of the JUCE library.
+   Copyright (c) 2022 - Raw Material Software Limited
 
-   JUCE is an open source framework subject to commercial or open source
+   JUCE is an open source library subject to commercial or open-source
    licensing.
 
-   By downloading, installing, or using the JUCE framework, or combining the
-   JUCE framework with any other source code, object code, content or any other
-   copyrightable work, you agree to the terms of the JUCE End User Licence
-   Agreement, and all incorporated terms including the JUCE Privacy Policy and
-   the JUCE Website Terms of Service, as applicable, which will bind you. If you
-   do not agree to the terms of these agreements, we will not license the JUCE
-   framework to you, and you must discontinue the installation or download
-   process and cease use of the JUCE framework.
+   By using JUCE, you agree to the terms of both the JUCE 7 End-User License
+   Agreement and JUCE Privacy Policy.
 
-   JUCE End User Licence Agreement: https://juce.com/legal/juce-9-licence/
-   JUCE Privacy Policy: https://juce.com/juce-privacy-policy
-   JUCE Website Terms of Service: https://juce.com/juce-website-terms-of-service/
+   End User License Agreement: www.juce.com/juce-7-licence
+   Privacy Policy: www.juce.com/juce-privacy-policy
 
-   Or:
+   Or: You may also use this code under the terms of the GPL v3 (see
+   www.gnu.org/licenses).
 
-   You may also use this code under the terms of the AGPLv3:
-   https://www.gnu.org/licenses/agpl-3.0.en.html
-
-   THE JUCE FRAMEWORK IS PROVIDED "AS IS" WITHOUT ANY WARRANTY, AND ALL
-   WARRANTIES, WHETHER EXPRESSED OR IMPLIED, INCLUDING WARRANTY OF
-   MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE, ARE DISCLAIMED.
+   JUCE IS PROVIDED "AS IS" WITHOUT ANY WARRANTY, AND ALL WARRANTIES, WHETHER
+   EXPRESSED OR IMPLIED, INCLUDING MERCHANTABILITY AND FITNESS FOR PURPOSE, ARE
+   DISCLAIMED.
 
   ==============================================================================
 */
@@ -36,8 +27,13 @@
 #include "GraphEditorPanel.h"
 #include "../Plugins/InternalPlugins.h"
 #include "MainHostWindow.h"
+#include "RackRow.h"
+#include "SetlistManager.h"
+#include "RackTitleBar.h"
+#include "../Performer.h"
 
 //==============================================================================
+/*
 #if JUCE_IOS
  class AUScanner
  {
@@ -222,20 +218,20 @@ struct GraphEditorPanel::PluginComponent final : public Component,
 
         toFront (true);
 
-        if (e.source.isTouch())
+        if (isOnTouchDevice())
         {
-            originalTouchPos = e.position.toInt();
             startTimer (750);
         }
-        else if (e.mods.isPopupMenu())
+        else
         {
-            showPopupMenu (e.position.toInt());
+            if (e.mods.isPopupMenu())
+                showPopupMenu();
         }
     }
 
     void mouseDrag (const MouseEvent& e) override
     {
-        if (e.source.isTouch() && e.getDistanceFromDragStart() > 5)
+        if (isOnTouchDevice() && e.getDistanceFromDragStart() > 5)
             stopTimer();
 
         if (! e.mods.isPopupMenu())
@@ -257,7 +253,7 @@ struct GraphEditorPanel::PluginComponent final : public Component,
 
     void mouseUp (const MouseEvent& e) override
     {
-        if (e.source.isTouch())
+        if (isOnTouchDevice())
         {
             stopTimer();
             callAfterDelay (250, []() { PopupMenu::dismissAllActiveMenus(); });
@@ -361,7 +357,7 @@ struct GraphEditorPanel::PluginComponent final : public Component,
 
         w = jmax (w, (jmax (numIns, numOuts) + 1) * 20);
 
-        const auto textWidth = GlyphArrangement::getStringWidthInt (font, processor.getName());
+        const int textWidth = font.getStringWidth (processor.getName());
         w = jmax (w, 16 + jmin (textWidth, 300));
         if (textWidth > 300)
             h = 100;
@@ -411,19 +407,19 @@ struct GraphEditorPanel::PluginComponent final : public Component,
             return node->properties["useARA"];
 
         return false;
-    }
+        }
 
-    void showPopupMenu (Point<int> localPos)
-    {
+    void showPopupMenu()
+        {
         menu.reset (new PopupMenu);
         menu->addItem ("Delete this filter", [this] { graph.graph.removeNode (pluginID); });
         menu->addItem ("Disconnect all pins", [this] { graph.graph.disconnectNode (pluginID); });
         menu->addItem ("Toggle Bypass", [this]
-        {
-            if (auto* node = graph.graph.getNodeForId (pluginID))
-                node->setBypassed (! node->isBypassed());
+            {
+                if (auto* node = graph.graph.getNodeForId (pluginID))
+                    node->setBypassed (! node->isBypassed());
 
-            repaint();
+                repaint();
         });
 
         menu->addSeparator();
@@ -438,7 +434,7 @@ struct GraphEditorPanel::PluginComponent final : public Component,
         if (auto* instance = dynamic_cast<AudioPluginInstance*> (getProcessor()))
             if (instance->getPluginDescription().hasARAExtension && isNodeUsingARA())
                 menu->addItem ("Show ARA host controls", [this] { showWindow (PluginWindow::Type::araHost); });
-       #endif
+           #endif
 
         if (autoScaleOptionAvailable)
             addPluginAutoScaleOptionsSubMenu (dynamic_cast<AudioPluginInstance*> (getProcessor()), *menu);
@@ -453,8 +449,8 @@ struct GraphEditorPanel::PluginComponent final : public Component,
         menu->addItem ("Load plugin state", [this] { loadPluginState(); });
        #endif
 
-        menu->showMenuAsync (PopupMenu::Options{}.withTargetScreenArea (Rectangle<int>{}.withPosition (localPointToGlobal (localPos))));
-    }
+        menu->showMenuAsync ({});
+        }
 
     void testStateSaveLoad()
     {
@@ -475,8 +471,11 @@ struct GraphEditorPanel::PluginComponent final : public Component,
 
     void timerCallback() override
     {
+        // this should only be called on touch devices
+        jassert (isOnTouchDevice());
+
         stopTimer();
-        showPopupMenu (originalTouchPos);
+        showPopupMenu();
     }
 
     void parameterValueChanged (int, float) override
@@ -549,8 +548,8 @@ struct GraphEditorPanel::PluginComponent final : public Component,
     OwnedArray<PinComponent> pins;
     int numInputs = 0, numOutputs = 0;
     int pinSize = 16;
-    Point<int> originalPos, originalTouchPos;
-    Font font = FontOptions { 13.0f, Font::bold };
+    Point<int> originalPos;
+    Font font { 13.0f, Font::bold };
     int numIns = 0, numOuts = 0;
     DropShadowEffect shadow;
     std::unique_ptr<PopupMenu> menu;
@@ -753,21 +752,39 @@ struct GraphEditorPanel::ConnectorComponent final : public Component,
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ConnectorComponent)
 };
+*/
 
 
 //==============================================================================
 GraphEditorPanel::GraphEditorPanel (PluginGraph& g)  : graph (g)
 {
+	LookAndFeel::getDefaultLookAndFeel().setDefaultSansSerifTypefaceName("Impact");
+
     graph.addChangeListener (this);
     setOpaque (true);
+
+    m_rackUIViewport.reset(new Viewport());
+    m_rackUI.reset(new Component());
+    m_rackTopUI.reset(new RackTitleBar());
+	m_setlistUI.reset(new SetlistManager());
+
+    m_tabs.reset(new TabbedComponent(TabbedButtonBar::TabsAtTop));
+	m_tabs->setLookAndFeel(&LookAndFeel::getDefaultLookAndFeel());
+    m_tabs->addTab(TRANS("SetLists"), Colours::darkblue, m_setlistUI.get(), false);
+    m_tabs->addTab(TRANS("Performances"), Colours::darkgrey, m_rackUIViewport.get(), false);
+	//m_tabs->setTabBarDepth(30);
+	m_tabs->setCurrentTabIndex(1);
+    addAndMakeVisible(m_tabs.get());
+
+    m_rackUIViewport->setScrollBarsShown(true, false);
+    m_rackUIViewport->setViewedComponent(m_rackUI.get());
+
+    m_titleHeight = m_rackTopUI->getHeight();
 }
 
 GraphEditorPanel::~GraphEditorPanel()
 {
     graph.removeChangeListener (this);
-    draggingConnector = nullptr;
-    nodes.clear();
-    connectors.clear();
 }
 
 void GraphEditorPanel::paint (Graphics& g)
@@ -775,71 +792,13 @@ void GraphEditorPanel::paint (Graphics& g)
     g.fillAll (getLookAndFeel().findColour (ResizableWindow::backgroundColourId));
 }
 
-void GraphEditorPanel::mouseDown (const MouseEvent& e)
-{
-    if (e.source.isTouch())
-    {
-        originalTouchPos = e.position.toInt();
-        startTimer (750);
-    }
-    else if (e.mods.isPopupMenu())
-    {
-        showPopupMenu (e.position.toInt());
-    }
-}
-
-void GraphEditorPanel::mouseUp (const MouseEvent& e)
-{
-    if (e.source.isTouch())
-    {
-        stopTimer();
-        callAfterDelay (250, []() { PopupMenu::dismissAllActiveMenus(); });
-    }
-}
-
-void GraphEditorPanel::mouseDrag (const MouseEvent& e)
-{
-    if (e.source.isTouch() && e.getDistanceFromDragStart() > 5)
-        stopTimer();
-}
 
 void GraphEditorPanel::createNewPlugin (const PluginDescriptionAndPreference& desc, Point<int> position)
 {
     graph.addPlugin (desc, position.toDouble() / Point<double> ((double) getWidth(), (double) getHeight()));
 }
 
-GraphEditorPanel::PluginComponent* GraphEditorPanel::getComponentForPlugin (AudioProcessorGraph::NodeID nodeID) const
-{
-    for (auto* fc : nodes)
-       if (fc->pluginID == nodeID)
-            return fc;
 
-    return nullptr;
-}
-
-GraphEditorPanel::ConnectorComponent* GraphEditorPanel::getComponentForConnection (const AudioProcessorGraph::Connection& conn) const
-{
-    for (auto* cc : connectors)
-        if (cc->connection == conn)
-            return cc;
-
-    return nullptr;
-}
-
-GraphEditorPanel::PinComponent* GraphEditorPanel::findPinAt (Point<float> pos) const
-{
-    for (auto* fc : nodes)
-    {
-        // NB: A Visual Studio optimiser error means we have to put this Component* in a local
-        // variable before trying to cast it, or it gets mysteriously optimised away..
-        auto* comp = fc->getComponentAt (pos.toInt() - fc->getPosition());
-
-        if (auto* pin = dynamic_cast<PinComponent*> (comp))
-            return pin;
-    }
-
-    return nullptr;
-}
 
 void GraphEditorPanel::resized()
 {
@@ -853,155 +812,39 @@ void GraphEditorPanel::changeListenerCallback (ChangeBroadcaster*)
 
 void GraphEditorPanel::updateComponents()
 {
-    for (int i = nodes.size(); --i >= 0;)
-        if (graph.graph.getNodeForId (nodes.getUnchecked (i)->pluginID) == nullptr)
-            nodes.remove (i);
+	// Originally this should be smart and only create / destroy what it needs (hence resized commented out). Perhaps need to move this?
+    // both of these are about to be added to in for loop below
 
-    for (int i = connectors.size(); --i >= 0;)
-        if (! graph.graph.isConnected (connectors.getUnchecked (i)->connection))
-            connectors.remove (i);
 
-    for (auto* fc : nodes)
-        fc->update();
+	const ScopedLock sl(graph.graph.getCallbackLock()); // we're going to be replacing filter callbacks so stop the audio thread for a sec
 
-    for (auto* cc : connectors)
-        cc->update();
+    m_rackDevice.clear();
+    m_rackUI->removeAllChildren();
 
-    for (auto* f : graph.graph.getNodes())
+    m_rackUI->addAndMakeVisible(m_rackTopUI.get());
+
+    auto performer = graph.GetPerformer();
+    int devicesOnScreen = (int)performer->Root.Racks.Rack.size();
+    int deviceHeight = 20;
+    for (int i = 0; i < devicesOnScreen; ++i)
     {
-        if (getComponentForPlugin (f->nodeID) == nullptr)
-        {
-            auto* comp = nodes.add (new PluginComponent (*this, f->nodeID));
-            addAndMakeVisible (comp);
-            comp->update();
-        }
+        m_rackDevice.push_back(std::make_unique<RackRow>());
+        auto newRackRow = (RackRow*)m_rackDevice.back().get();
+        newRackRow->Setup(performer->Root.Racks.Rack[i], graph, *this);
+        deviceHeight = newRackRow->getHeight();
+        m_rackUI->addAndMakeVisible(newRackRow);
+        newRackRow->setBounds(0, i*deviceHeight + m_titleHeight, newRackRow->getWidth(), newRackRow->getHeight());
     }
+	int deviceWidth = 946;
 
-    for (auto& c : graph.graph.getConnections())
-    {
-        if (getComponentForConnection (c) == nullptr)
-        {
-            auto* comp = connectors.add (new ConnectorComponent (*this));
-            addAndMakeVisible (comp);
+    m_tabs->setBounds(10, 10, deviceWidth, 671); // include tab bar
+    m_rackTopUI->setBounds(0, 0, deviceWidth, m_titleHeight);
+    m_rackUI->setBounds(0, 0, deviceWidth, deviceHeight * devicesOnScreen + m_titleHeight+1);
+    m_rackUIViewport->setBounds(0, 30, deviceWidth, m_tabs->getBounds().getHeight() - 30);
 
-            comp->setInput (c.source);
-            comp->setOutput (c.destination);
-        }
-    }
-}
+    SetPerformance();
 
-void GraphEditorPanel::showPopupMenu (Point<int> localMousePos)
-{
-    menu.reset (new PopupMenu);
-
-    if (auto* mainWindow = findParentComponentOfClass<MainHostWindow>())
-    {
-        mainWindow->addPluginsToMenu (*menu);
-
-        menu->showMenuAsync (PopupMenu::Options{}.withTargetScreenArea (Rectangle<int>{}.withPosition (localPointToGlobal (localMousePos))),
-                             ModalCallbackFunction::create ([this, localMousePos] (int r)
-                                                            {
-                                                                if (auto* mainWin = findParentComponentOfClass<MainHostWindow>())
-                                                                    if (const auto chosen = mainWin->getChosenType (r))
-                                                                        createNewPlugin (*chosen, localMousePos);
-                                                            }));
-    }
-}
-
-void GraphEditorPanel::beginConnectorDrag (AudioProcessorGraph::NodeAndChannel source,
-                                           AudioProcessorGraph::NodeAndChannel dest,
-                                           const MouseEvent& e)
-{
-    auto* c = dynamic_cast<ConnectorComponent*> (e.originalComponent);
-    connectors.removeObject (c, false);
-    draggingConnector.reset (c);
-
-    if (draggingConnector == nullptr)
-        draggingConnector.reset (new ConnectorComponent (*this));
-
-    draggingConnector->setInput (source);
-    draggingConnector->setOutput (dest);
-
-    addAndMakeVisible (draggingConnector.get());
-    draggingConnector->toFront (false);
-
-    dragConnector (e);
-}
-
-void GraphEditorPanel::dragConnector (const MouseEvent& e)
-{
-    auto e2 = e.getEventRelativeTo (this);
-
-    if (draggingConnector != nullptr)
-    {
-        draggingConnector->setTooltip ({});
-
-        auto pos = e2.position;
-
-        if (auto* pin = findPinAt (pos))
-        {
-            auto connection = draggingConnector->connection;
-
-            if (connection.source.nodeID == AudioProcessorGraph::NodeID() && ! pin->isInput)
-            {
-                connection.source = pin->pin;
-            }
-            else if (connection.destination.nodeID == AudioProcessorGraph::NodeID() && pin->isInput)
-            {
-                connection.destination = pin->pin;
-            }
-
-            if (graph.graph.canConnect (connection))
-            {
-                pos = (pin->getParentComponent()->getPosition() + pin->getBounds().getCentre()).toFloat();
-                draggingConnector->setTooltip (pin->getTooltip());
-            }
-        }
-
-        if (draggingConnector->connection.source.nodeID == AudioProcessorGraph::NodeID())
-            draggingConnector->dragStart (pos);
-        else
-            draggingConnector->dragEnd (pos);
-    }
-}
-
-void GraphEditorPanel::endDraggingConnector (const MouseEvent& e)
-{
-    if (draggingConnector == nullptr)
-        return;
-
-    draggingConnector->setTooltip ({});
-
-    auto e2 = e.getEventRelativeTo (this);
-    auto connection = draggingConnector->connection;
-
-    draggingConnector = nullptr;
-
-    if (auto* pin = findPinAt (e2.position))
-    {
-        if (connection.source.nodeID == AudioProcessorGraph::NodeID())
-        {
-            if (pin->isInput)
-                return;
-
-            connection.source = pin->pin;
-        }
-        else
-        {
-            if (! pin->isInput)
-                return;
-
-            connection.destination = pin->pin;
-        }
-
-        graph.graph.addConnection (connection);
-    }
-}
-
-void GraphEditorPanel::timerCallback()
-{
-    stopTimer();
-    showPopupMenu (originalTouchPos);
+	((SetlistManager*)m_setlistUI.get())->SetData(performer);
 }
 
 //==============================================================================
@@ -1015,7 +858,7 @@ struct GraphDocumentComponent::TooltipBar final : public Component,
 
     void paint (Graphics& g) override
     {
-        g.setFont (FontOptions ((float) getHeight() * 0.7f, Font::bold));
+        g.setFont (Font ((float) getHeight() * 0.7f, Font::bold));
         g.setColour (Colours::black);
         g.drawFittedText (tip, 10, 0, getWidth() - 12, getHeight(), Justification::centredLeft, 1);
     }
@@ -1119,7 +962,7 @@ private:
 
         pluginButton.setBounds (r.removeFromRight (40).withSizeKeepingCentre (20, 20));
 
-        titleLabel.setFont (FontOptions (static_cast<float> (getHeight()) * 0.5f, Font::plain));
+        titleLabel.setFont (Font (static_cast<float> (getHeight()) * 0.5f, Font::plain));
         titleLabel.setBounds (r);
     }
 
@@ -1227,22 +1070,26 @@ void GraphDocumentComponent::init()
     updateMidiOutput();
 
     graphPanel.reset (new GraphEditorPanel (*graph));
+    graphPanel->init();
     addAndMakeVisible (graphPanel.get());
     graphPlayer.setProcessor (&graph->graph);
+    graphPlayer.setMidiOutput(deviceManager.getDefaultMidiOutput());
 
     keyState.addListener (&graphPlayer.getMidiMessageCollector());
 
     keyboardComp.reset (new MidiKeyboardComponent (keyState, MidiKeyboardComponent::horizontalKeyboard));
+    keyboardComp->setAvailableRange(21, 21 + 88 - 1);
+
     addAndMakeVisible (keyboardComp.get());
     statusBar.reset (new TooltipBar());
     addAndMakeVisible (statusBar.get());
 
     graphPanel->updateComponents();
 
-    if (Desktop::getInstance().getMainMouseSource().isTouch())
+    if (isOnTouchDevice())
     {
-        titleBarComponent.reset (new TitleBarComponent (*this));
-        addAndMakeVisible (titleBarComponent.get());
+            titleBarComponent.reset (new TitleBarComponent (*this));
+            addAndMakeVisible (titleBarComponent.get());
 
         pluginListBoxModel.reset (new PluginListBoxModel (pluginListBox, pluginList));
 
@@ -1255,10 +1102,10 @@ void GraphDocumentComponent::init()
                                                                               0, 2, 0, 2,
                                                                               true, true, true, false));
 
-        addAndMakeVisible (pluginListSidePanel);
-        addAndMakeVisible (mobileSettingsSidePanel);
+            addAndMakeVisible (pluginListSidePanel);
+            addAndMakeVisible (mobileSettingsSidePanel);
+        }
     }
-}
 
 GraphDocumentComponent::~GraphDocumentComponent()
 {
@@ -1286,7 +1133,7 @@ void GraphDocumentComponent::resized()
     const int keysHeight = 60;
     const int statusHeight = 20;
 
-    if (Desktop::getInstance().getMainMouseSource().isTouch())
+    if (isOnTouchDevice())
         titleBarComponent->setBounds (r.removeFromTop (titleBarHeight));
 
     keyboardComp->setBounds (r.removeFromBottom (keysHeight));
@@ -1325,7 +1172,7 @@ bool GraphDocumentComponent::isInterestedInDragSource (const SourceDetails& deta
             && details.description.toString().startsWith ("PLUGIN"));
 }
 
-void GraphDocumentComponent::itemDropped (const SourceDetails& details)
+void GraphDocumentComponent::itemDropped (const SourceDetails&)
 {
     // don't allow items to be dropped behind the sidebar
     if (pluginListSidePanel.getBounds().contains (details.localPosition))
@@ -1403,3 +1250,76 @@ void GraphDocumentComponent::updateMidiOutput()
         graphPlayer.setMidiOutput (midiOutput);
     }
 }
+
+void GraphEditorPanel::init()
+{
+    graph.m_onProgramChange = [this]()
+    {
+        SetPerformance();
+    };
+
+	((RackTitleBar*)m_rackTopUI.get())->m_onMonoChanged = [this](bool mono)
+	{
+		graph.SetMono(mono);
+	};
+
+}
+
+void GraphEditorPanel::SetPerformance()
+{
+    auto performer = graph.GetPerformer();
+
+    if (performer->Root.SetLists.SetList.size() == 0)
+        return; 
+
+    PerformanceType* performance = NULL;
+    Song *song = NULL;
+
+    performer->GetPerformanceByIndex(performance, song, performer->m_currentPerformanceIndex);
+    
+    Logger::outputDebugString(String(performer->m_currentPerformanceIndex) + ":" + song->Name + "|" + performance->Name);
+
+    ((RackTitleBar*)m_rackTopUI.get())->Assign(song, performance);
+
+    auto &zones = performance->Zone;
+
+	// Some globals
+    RackRow::SetTempo(performance->Tempo);
+	graph.SetTempo(performance->Tempo);
+
+    for (auto i = 0U; i < zones.size(); ++i)
+    {
+        for (auto d = 0U; d < m_rackDevice.size(); d++)
+        {
+            auto rackDevice = ((RackRow*)m_rackDevice[d].get());
+            if (rackDevice->ID() == zones[i].DeviceID)
+            {
+                rackDevice->Assign(&(zones[i]));
+                break;
+            }
+        }
+    }
+}
+
+void GraphEditorPanel::SoloChange()
+{
+    bool anySolos = false;
+    for (auto i = 0U; i < m_rackDevice.size(); ++i)
+        if (((RackRow*)(m_rackDevice[i].get()))->IsSolo())
+            anySolos = true;
+    for (auto i = 0U; i < m_rackDevice.size(); ++i)
+        ((RackRow*)(m_rackDevice[i].get()))->SetSoloMode(anySolos);
+}
+
+bool GraphEditorPanel::keyPressed(const KeyPress &key, Component *)
+{
+    if (key == KeyPress::spaceKey)
+    {
+        auto performer = graph.GetPerformer();
+        performer->m_currentPerformanceIndex++;
+        SetPerformance();
+    }
+    return true;
+}
+
+

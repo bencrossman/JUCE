@@ -77,6 +77,43 @@ JUCE_BEGIN_IGNORE_DEPRECATION_WARNINGS
  static void _clearfp() {}
 #endif
 
+// SUPPORT JBRIDGE!
+
+#ifdef _M_AMD64
+#ifndef JUCE_VST_WRAPPER_LOAD_CUSTOM_MAIN
+ // JBridge
+#define JUCE_VST_WRAPPER_LOAD_CUSTOM_MAIN    if (moduleMain == nullptr)\
+                                             { \
+                                                 if (module.getNativeHandle() == nullptr && file.existsAsFile()) \
+                                                 { \
+                                                     DynamicLibrary proxyModule (WindowsRegistry::getValue ("HKEY_LOCAL_MACHINE\\Software\\JBridge\\Proxy64", "")); \
+                                                     if (proxyModule.getNativeHandle() != nullptr) \
+                                                         *((unsigned __int64*) &customMain) = 0xfffffffffffffffe;\
+                                                 } \
+                                                 return customMain != nullptr;\
+                                             }
+#endif // JUCE_VST_WRAPPER_LOAD_CUSTOM_MAIN
+#ifndef JUCE_VST_WRAPPER_INVOKE_MAIN
+#define JUCE_VST_WRAPPER_INVOKE_MAIN    typedef Vst2::AEffect* (VSTCALLBACK *PFNBRIDGEMAIN) (Vst2::audioMasterCallback audiomaster_, char* pszPluginPath);\
+                                        if (module->moduleMain)\
+                                        {\
+                                            effect = module->moduleMain (audioMaster);\
+                                        }\
+                                        else if ((unsigned __int64) (module->customMain) == 0xfffffffffffffffe)\
+                                        {\
+                                            PFNBRIDGEMAIN jBridgeMain = nullptr;\
+                                            if (module->module.getNativeHandle() == nullptr)\
+                                                module->module.open (WindowsRegistry::getValue ("HKEY_LOCAL_MACHINE\\Software\\JBridge\\Proxy64", ""));\
+                                            if (module->module.getNativeHandle() != nullptr)\
+                                                jBridgeMain = (PFNBRIDGEMAIN) (module->module.getFunction ("BridgeMain"));\
+                                            char plug32bitPath[_MAX_PATH];\
+                                            plug32bitPath[0] = 0;\
+                                            strncpy_s (plug32bitPath, module->file.getFullPathName().toRawUTF8(), _TRUNCATE);\
+                                            if (jBridgeMain)\
+                                                effect = (Vst2::AEffect*) (jBridgeMain (audioMaster, plug32bitPath));\
+                                        }
+#endif // JUCE_VST_WRAPPER_INVOKE_MAIN
+#else
 #ifndef JUCE_VST_WRAPPER_LOAD_CUSTOM_MAIN
  #define JUCE_VST_WRAPPER_LOAD_CUSTOM_MAIN
 #endif
@@ -84,6 +121,7 @@ JUCE_BEGIN_IGNORE_DEPRECATION_WARNINGS
 #ifndef JUCE_VST_WRAPPER_INVOKE_MAIN
 #define JUCE_VST_WRAPPER_INVOKE_MAIN  effect = module->moduleMain (audioMaster);
 #endif
+#endif // _M_AMD64
 
 #ifndef JUCE_VST_FALLBACK_HOST_NAME
  #define JUCE_VST_FALLBACK_HOST_NAME "Juce VST Host"
