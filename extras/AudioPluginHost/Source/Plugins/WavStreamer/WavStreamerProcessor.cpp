@@ -12,7 +12,7 @@
 #include "WavStreamerEditor.h"
 
 //==============================================================================
-FilePlaybackPluginAudioProcessor::FilePlaybackPluginAudioProcessor() : AudioProcessor (BusesProperties().withOutput ("Output", AudioChannelSet::stereo(), true))
+WavStreamerAudioProcessor::WavStreamerAudioProcessor() : AudioProcessor (BusesProperties().withOutput ("Output", AudioChannelSet::stereo(), true))
 {
   m_patches.resize(127);
   m_currentFile=0;
@@ -20,48 +20,48 @@ FilePlaybackPluginAudioProcessor::FilePlaybackPluginAudioProcessor() : AudioProc
   m_formatManager.registerBasicFormats();
 }
 
-FilePlaybackPluginAudioProcessor::~FilePlaybackPluginAudioProcessor()
+WavStreamerAudioProcessor::~WavStreamerAudioProcessor()
 {
     Stop();
 }
 
 //==============================================================================
-const String FilePlaybackPluginAudioProcessor::getName() const
+const String WavStreamerAudioProcessor::getName() const
 {
     return "Wav Streamer";
 }
 
-bool FilePlaybackPluginAudioProcessor::acceptsMidi() const
+bool WavStreamerAudioProcessor::acceptsMidi() const
 {
     return true;
 }
 
-bool FilePlaybackPluginAudioProcessor::producesMidi() const
+bool WavStreamerAudioProcessor::producesMidi() const
 {
     return false;
 }
 
-bool FilePlaybackPluginAudioProcessor::isMidiEffect() const
+bool WavStreamerAudioProcessor::isMidiEffect() const
 {
     return false;
 }
 
-double FilePlaybackPluginAudioProcessor::getTailLengthSeconds() const
+double WavStreamerAudioProcessor::getTailLengthSeconds() const
 {
     return 0.0;
 }
 
-int FilePlaybackPluginAudioProcessor::getNumPrograms()
+int WavStreamerAudioProcessor::getNumPrograms()
 {
     return 127;
 }
 
-int FilePlaybackPluginAudioProcessor::getCurrentProgram()
+int WavStreamerAudioProcessor::getCurrentProgram()
 {
     return m_currentFile;
 }
 
-void FilePlaybackPluginAudioProcessor::setCurrentProgram (int index)
+void WavStreamerAudioProcessor::setCurrentProgram (int index)
 {
   Stop();
   if (index>0 && index<(int)m_patches.size()+1)
@@ -75,7 +75,7 @@ void FilePlaybackPluginAudioProcessor::setCurrentProgram (int index)
   }
 }
 
-const String FilePlaybackPluginAudioProcessor::getProgramName (int index)
+const String WavStreamerAudioProcessor::getProgramName (int index)
 {
   if (index==0)
     return "Disabled";
@@ -94,17 +94,17 @@ const String FilePlaybackPluginAudioProcessor::getProgramName (int index)
 
 
 //==============================================================================
-void FilePlaybackPluginAudioProcessor::prepareToPlay (double , int samplesPerBlock)
+void WavStreamerAudioProcessor::prepareToPlay (double , int samplesPerBlock)
 {
 	m_samplesPerBlock = samplesPerBlock;
 }
 
-void FilePlaybackPluginAudioProcessor::releaseResources()
+void WavStreamerAudioProcessor::releaseResources()
 {
 }
 
 
-bool FilePlaybackPluginAudioProcessor::isBusesLayoutSupported (const BusesLayout& layouts) const
+bool WavStreamerAudioProcessor::isBusesLayoutSupported (const BusesLayout& layouts) const
 {
     // This is the place where you check if the layout is supported.
     // In this template code we only support mono or stereo.
@@ -116,7 +116,7 @@ bool FilePlaybackPluginAudioProcessor::isBusesLayoutSupported (const BusesLayout
 }
 
 
-void FilePlaybackPluginAudioProcessor::processBlock (AudioSampleBuffer& buffer, MidiBuffer& midiMessages)
+void WavStreamerAudioProcessor::processBlock (AudioSampleBuffer& buffer, MidiBuffer& midiMessages)
 {
     //midi input part
     if (!midiMessages.isEmpty() && m_patches.size())
@@ -168,25 +168,25 @@ void FilePlaybackPluginAudioProcessor::processBlock (AudioSampleBuffer& buffer, 
 }
 
 
-void FilePlaybackPluginAudioProcessor::changeProgramName (int , const String& )
+void WavStreamerAudioProcessor::changeProgramName (int , const String& )
 {
 }
 
 
 
 //==============================================================================
-bool FilePlaybackPluginAudioProcessor::hasEditor() const
+bool WavStreamerAudioProcessor::hasEditor() const
 {
     return true; // (change this to false if you choose to not supply an editor)
 }
 
-AudioProcessorEditor* FilePlaybackPluginAudioProcessor::createEditor()
+AudioProcessorEditor* WavStreamerAudioProcessor::createEditor()
 {
-    return new FilePlaybackPluginAudioProcessorEditor (*this);
+    return new WavStreamerEditor (*this);
 }
 
 //==============================================================================
-void FilePlaybackPluginAudioProcessor::getStateInformation (MemoryBlock& destData)
+void WavStreamerAudioProcessor::getStateInformation (MemoryBlock& destData)
 {
     // You should use this method to store your parameters in the memory block.
     // You could do that either as raw data, or use the XML or ValueTree classes
@@ -203,7 +203,7 @@ void FilePlaybackPluginAudioProcessor::getStateInformation (MemoryBlock& destDat
   destData.copyFrom(data.data(),0,data.size());
 }
 
-void FilePlaybackPluginAudioProcessor::setStateInformation (const void* data, int )
+void WavStreamerAudioProcessor::setStateInformation (const void* data, int )
 {
     // You should use this method to restore your parameters from this memory block,
     // whose contents will have been created by the getStateInformation() call.
@@ -217,7 +217,7 @@ void FilePlaybackPluginAudioProcessor::setStateInformation (const void* data, in
   }
 }
 
-void FilePlaybackPluginAudioProcessor::Play()
+void WavStreamerAudioProcessor::Play()
 {
 	File audioFile(m_patches[m_currentFile].m_file);
 	AudioFormatReader* reader = m_formatManager.createReaderFor(audioFile);
@@ -232,7 +232,7 @@ void FilePlaybackPluginAudioProcessor::Play()
 	}
 }
 
-void FilePlaybackPluginAudioProcessor::Stop()
+void WavStreamerAudioProcessor::Stop()
 {
   if (m_resamplerSource)
   {

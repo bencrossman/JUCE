@@ -29,7 +29,7 @@
 //[/MiscUserDefs]
 
 //==============================================================================
-FilePlaybackPluginAudioProcessorEditor::FilePlaybackPluginAudioProcessorEditor (AudioProcessor& processor)
+WavStreamerEditor::WavStreamerEditor (AudioProcessor& processor)
     : AudioProcessorEditor(processor)
 {
     //[Constructor_pre] You can add your own custom stuff here..
@@ -63,7 +63,7 @@ FilePlaybackPluginAudioProcessorEditor::FilePlaybackPluginAudioProcessorEditor (
 
 
     //[UserPreSize]
-    m_table->SetList(((FilePlaybackPluginAudioProcessor*)&processor)->GetList());
+    m_table->SetList(((WavStreamerAudioProcessor*)&processor)->GetList());
 
     //[/UserPreSize]
 
@@ -74,7 +74,7 @@ FilePlaybackPluginAudioProcessorEditor::FilePlaybackPluginAudioProcessorEditor (
     //[/Constructor]
 }
 
-FilePlaybackPluginAudioProcessorEditor::~FilePlaybackPluginAudioProcessorEditor()
+WavStreamerEditor::~WavStreamerEditor()
 {
     //[Destructor_pre]. You can add your own custom destruction code here..
     //[/Destructor_pre]
@@ -90,7 +90,7 @@ FilePlaybackPluginAudioProcessorEditor::~FilePlaybackPluginAudioProcessorEditor(
 }
 
 //==============================================================================
-void FilePlaybackPluginAudioProcessorEditor::paint (juce::Graphics& g)
+void WavStreamerEditor::paint (juce::Graphics& g)
 {
     //[UserPrePaint] Add your own custom painting code here..
     //[/UserPrePaint]
@@ -101,7 +101,7 @@ void FilePlaybackPluginAudioProcessorEditor::paint (juce::Graphics& g)
     //[/UserPaint]
 }
 
-void FilePlaybackPluginAudioProcessorEditor::resized()
+void WavStreamerEditor::resized()
 {
     //[UserPreResize] Add your own custom resize code here..
 
@@ -111,7 +111,7 @@ void FilePlaybackPluginAudioProcessorEditor::resized()
     //[/UserResized]
 }
 
-void FilePlaybackPluginAudioProcessorEditor::buttonClicked (juce::Button* buttonThatWasClicked)
+void WavStreamerEditor::buttonClicked (juce::Button* buttonThatWasClicked)
 {
     //[UserbuttonClicked_Pre]
     //[/UserbuttonClicked_Pre]
@@ -162,7 +162,7 @@ void FilePlaybackPluginAudioProcessorEditor::buttonClicked (juce::Button* button
 
 BEGIN_JUCER_METADATA
 
-<JUCER_COMPONENT documentType="Component" className="FilePlaybackPluginAudioProcessorEditor"
+<JUCER_COMPONENT documentType="Component" className="WavStreamerEditor"
                  componentName="" parentClasses="public AudioProcessorEditor"
                  constructorParams="AudioProcessor&amp; processor" variableInitialisers="AudioProcessorEditor(processor)"
                  snapPixels="8" snapActive="1" snapShown="1" overlayOpacity="0.330"

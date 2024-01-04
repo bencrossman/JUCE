@@ -152,13 +152,13 @@ private:
     Describe your class and how it works here!
                                                                     //[/Comments]
 */
-class FilePlaybackPluginAudioProcessorEditor  : public AudioProcessorEditor,
+class WavStreamerEditor  : public AudioProcessorEditor,
                                                 public juce::Button::Listener
 {
 public:
     //==============================================================================
-    FilePlaybackPluginAudioProcessorEditor (AudioProcessor& processor);
-    ~FilePlaybackPluginAudioProcessorEditor() override;
+    WavStreamerEditor (AudioProcessor& processor);
+    ~WavStreamerEditor() override;
 
     //==============================================================================
     //[UserMethods]     -- You can add your own custom methods in this section.
@@ -184,7 +184,7 @@ private:
 
 
     //==============================================================================
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (FilePlaybackPluginAudioProcessorEditor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (WavStreamerEditor)
 };
 
 //[EndFile] You can add extra defines here...
