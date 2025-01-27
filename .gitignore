@@ -75,3 +75,6 @@ CMakeUserPresets.json
 /extras/AudioPluginHost/Builds/VisualStudio2017/Performer_App.vcxproj
 /extras/AudioPluginHost/Builds/VisualStudio2017/Performer_App.vcxproj.filters
 /extras/AudioPluginHost/Builds/iOS/Performer*
+/extras/AudioPluginHost/Streams
+/extras/AudioPluginHost/Samples
+
