@@ -280,7 +280,7 @@ private:
 
             const auto loopStatus = std::invoke ([&]() -> std::variant<std::monostate, Return, Event>
             {
-                std::unique_lock lock (mutex);
+                std::unique_lock lock (this->mutex);
                 condvar.wait (lock, [&] { return ! queue.empty() || ! backgroundThreadRunning; });
 
                 if (! backgroundThreadRunning)
