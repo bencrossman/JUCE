@@ -899,12 +899,19 @@ void GraphEditorPanel::changeListenerCallback (ChangeBroadcaster*)
 
     updateComponents();
 
-    Thread::launch([this]()
+    Component::SafePointer<GraphEditorPanel> safeThis (this);
+    Thread::launch([safeThis]()
     {
         Thread::sleep(5000); // Dont know why this has to be so long but anything less doesn't
-        // Reset to cater for all the blocks on start up
-        auto* mainWindow = findParentComponentOfClass<MainHostWindow>();
-        mainWindow->postCommandMessage(CommandIDs::resetDevice);
+        MessageManager::callAsync([safeThis]()
+        {
+            if (safeThis == nullptr)
+                return;
+
+            // Reset to cater for all the blocks on start up
+            if (auto* mainWindow = safeThis->findParentComponentOfClass<MainHostWindow>())
+                mainWindow->postCommandMessage(CommandIDs::resetDevice);
+        });
     });
 }
 

@@ -2189,6 +2189,11 @@ public:
 
         editController->setComponentHandler (nullptr);
 
+        // Release IAudioProcessor while component and editController are still alive and
+        // initialised; some VST3 plug-ins share refcounts or tear down internal state in
+        // terminate(), making a later processor->release() crash or corrupt memory.
+        processor = nullptr;
+
         if (isControllerInitialised && ! holder->isIComponentAlsoIEditController())
             editController->terminate();
 
@@ -2201,8 +2206,6 @@ public:
         programListData = nullptr;
         componentHandler2 = nullptr;
         componentHandler = nullptr;
-        memset (&processor, 0, sizeof (processor));
-        //processor = nullptr;
         midiMapping = nullptr;
         editController2 = nullptr;
         editController = nullptr;
