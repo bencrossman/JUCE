@@ -23,6 +23,7 @@
 #include "../../JuceLibraryCode/JuceHeader.h"
 #include "../Plugins/InternalPlugins.h"
 #include "../MidiFilePlayer.h"
+#include "NoRightClickMidiKeyboardComponent.h"
 #include <map>
 class Device;
 class Zone;
@@ -140,7 +141,7 @@ private:
     std::unique_ptr<juce::TextEditor> m_lowKey;
     std::unique_ptr<juce::TextEditor> m_highKey;
     std::unique_ptr<juce::ImageButton> m_deviceSettings;
-    std::unique_ptr<MidiKeyboardComponent> m_keyboard;
+    std::unique_ptr<NoRightClickMidiKeyboardComponent> m_keyboard;
     std::unique_ptr<juce::ComboBox> m_noteMode;
     std::unique_ptr<juce::Label> m_missing;
 

@@ -1317,7 +1317,7 @@ void GraphDocumentComponent::init()
 
     keyState.addListener (&graphPlayer.getMidiMessageCollector());
 
-    keyboardComp.reset (new MidiKeyboardComponent (keyState, MidiKeyboardComponent::horizontalKeyboard));
+    keyboardComp.reset (new NoRightClickMidiKeyboardComponent (keyState, MidiKeyboardComponent::horizontalKeyboard));
     keyboardComp->setAvailableRange(21, 21 + 88 - 1);
 
     addAndMakeVisible (keyboardComp.get());

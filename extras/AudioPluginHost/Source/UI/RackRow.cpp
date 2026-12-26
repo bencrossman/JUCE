@@ -157,7 +157,7 @@ RackRow::RackRow ()
                                  juce::Image(), 1.000f, juce::Colour (0x00000000));
     m_deviceSettings->setBounds (8, 14, 76, 57);
 
-    m_keyboard.reset (new MidiKeyboardComponent (*m_keyboardState, MidiKeyboardComponent::Orientation::horizontalKeyboard));
+    m_keyboard.reset (new NoRightClickMidiKeyboardComponent (*m_keyboardState, MidiKeyboardComponent::Orientation::horizontalKeyboard));
     addAndMakeVisible (m_keyboard.get());
 
     m_keyboard->setBounds (392, 43, 416, 24);
@@ -1416,7 +1416,7 @@ BEGIN_JUCER_METADATA
                resourceNormal="" opacityNormal="1.0" colourNormal="0" resourceOver=""
                opacityOver="1.0" colourOver="0" resourceDown="" opacityDown="1.0"
                colourDown="0"/>
-  <GENERICCOMPONENT name="" id="3a433662794e0409" memberName="m_keyboard" virtualName="MidiKeyboardComponent"
+  <GENERICCOMPONENT name="" id="3a433662794e0409" memberName="m_keyboard" virtualName="NoRightClickMidiKeyboardComponent"
                     explicitFocusOrder="0" pos="392 43 416 24" class="unknown" params="*m_keyboardState, MidiKeyboardComponent::Orientation::horizontalKeyboard"/>
   <COMBOBOX name="" id="321cb138fb836f9e" memberName="m_noteMode" virtualName=""
             explicitFocusOrder="0" pos="400 14 232 24" editable="0" layout="33"
