@@ -1,4 +1,6 @@
 #include "Performer.h"
+// Avoid ForteSDK's global enum XmlAttribute colliding with juce::XmlAttribute (JUCE 9)
+#define XmlAttribute ForteXmlAttribute
 #include "ForteEmulator/ForteSDK/ForteTypes.h"
 
 std::string  defaultstring;

@@ -4,7 +4,9 @@
 
 #include <string>
 #include <vector>
+#define XmlAttribute ForteXmlAttribute
 #include "ForteEmulator/ForteSDK/XmlArchive.h"
+#undef XmlAttribute
 
 using namespace std;
 
@@ -35,9 +37,9 @@ public:
 	template<class A>
 	void Serialize(A& ar)
 	{
-		AR(ID, XmlAttribute);
-        AR(Name, XmlAttribute);
-        AR(PluginName, XmlAttribute);
+		AR(ID, ForteXmlAttribute);
+        AR(Name, ForteXmlAttribute);
+        AR(PluginName, ForteXmlAttribute);
         if (ar.IsSaving())
         {
             string str = InitialStateVST;
@@ -82,7 +84,7 @@ public:
     template<class A>
     void Serialize (A& ar)
     {
-        AR (Note, XmlAttribute);
+        AR (Note, ForteXmlAttribute);
         AR (Path);
     }
 };
@@ -110,18 +112,18 @@ public:
         if (ar.IsSaving())
             Solo = false;
 
-		AR(DeviceID, XmlAttribute);
+		AR(DeviceID, ForteXmlAttribute);
         if (!ar.IsSaving() || Device->m_usesBanks)
-		    AR(Bank, XmlAttribute | XmlOptional);
+		    AR(Bank, ForteXmlAttribute | XmlOptional);
 
-        AR(Program, XmlAttribute);
-		AR(Volume, XmlAttribute | XmlOptional);
-        AR(Solo, XmlAttribute | XmlOptional);
-        AR(Mute, XmlAttribute | XmlOptional);
-        AR(NoteMode, XmlAttribute | XmlOptional);
-		AR(Transpose, XmlAttribute | XmlOptional);
-		AR(LowKey, XmlAttribute | XmlOptional);
-        AR(HighKey, XmlAttribute | XmlOptional, 127);
+        AR(Program, ForteXmlAttribute);
+		AR(Volume, ForteXmlAttribute | XmlOptional);
+        AR(Solo, ForteXmlAttribute | XmlOptional);
+        AR(Mute, ForteXmlAttribute | XmlOptional);
+        AR(NoteMode, ForteXmlAttribute | XmlOptional);
+		AR(Transpose, ForteXmlAttribute | XmlOptional);
+		AR(LowKey, ForteXmlAttribute | XmlOptional);
+        AR(HighKey, ForteXmlAttribute | XmlOptional, 127);
         AR(OverrideState);
         AR(KeyMidiFiles);
     }
@@ -143,9 +145,9 @@ public:
 	template<class A>
 	void Serialize(A& ar)
 	{
-		AR(ID, XmlAttribute);
-		AR(Name, XmlAttribute);
-		AR(Tempo, XmlAttribute | XmlOptional, 120);
+		AR(ID, ForteXmlAttribute);
+		AR(Name, ForteXmlAttribute);
+		AR(Tempo, ForteXmlAttribute | XmlOptional, 120);
         
         auto oldZone = Zone;
         if (ar.IsSaving()) 
@@ -171,7 +173,7 @@ public:
     template<class A>
     void Serialize(A& ar)
     {
-        AR(ID, XmlAttribute);
+        AR(ID, ForteXmlAttribute);
     }
 };
 
@@ -186,8 +188,8 @@ public:
 	template<class A>
 	void Serialize(A& ar)
 	{
-		AR(ID, XmlAttribute);
-		AR(Name, XmlAttribute);
+		AR(ID, ForteXmlAttribute);
+		AR(Name, ForteXmlAttribute);
 		AR(Performance);
 	}
 };
@@ -203,8 +205,8 @@ public:
 	template<class A>
 	void Serialize(A& ar)
 	{
-		AR(ID, XmlAttribute);
-		AR(Name, XmlAttribute);
+		AR(ID, ForteXmlAttribute);
+		AR(Name, ForteXmlAttribute);
 		AR(Song);
 	}
 };
@@ -286,7 +288,7 @@ public:
 	template<class A>
 	void Serialize(A& ar)
 	{
-		AR(CurrentSetListID, XmlAttribute);
+		AR(CurrentSetListID, ForteXmlAttribute);
 		AR(SetLists);
 		AR(Racks);
 		AR(Songs);

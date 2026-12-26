@@ -38,7 +38,7 @@ RackTitleBar::RackTitleBar ()
     m_transposeColumn.reset (new juce::Label (juce::String(),
                                               TRANS("Transpose")));
     addAndMakeVisible (m_transposeColumn.get());
-    m_transposeColumn->setFont (juce::Font (15.00f, juce::Font::plain).withTypefaceStyle ("Regular"));
+    m_transposeColumn->setFont (juce::Font (juce::FontOptions (15.00f, juce::Font::plain)).withTypefaceStyle ("Regular"));
     m_transposeColumn->setJustificationType (juce::Justification::centred);
     m_transposeColumn->setEditable (false, false, false);
     m_transposeColumn->setColour (juce::TextEditor::textColourId, juce::Colours::black);
@@ -49,7 +49,7 @@ RackTitleBar::RackTitleBar ()
     m_bankProgramColumn.reset (new juce::Label (juce::String(),
                                                 TRANS("Bank/Program")));
     addAndMakeVisible (m_bankProgramColumn.get());
-    m_bankProgramColumn->setFont (juce::Font (15.00f, juce::Font::plain).withTypefaceStyle ("Regular"));
+    m_bankProgramColumn->setFont (juce::Font (juce::FontOptions (15.00f, juce::Font::plain)).withTypefaceStyle ("Regular"));
     m_bankProgramColumn->setJustificationType (juce::Justification::centred);
     m_bankProgramColumn->setEditable (false, false, false);
     m_bankProgramColumn->setColour (juce::TextEditor::textColourId, juce::Colours::black);
@@ -60,7 +60,7 @@ RackTitleBar::RackTitleBar ()
     m_rangeColumn.reset (new juce::Label (juce::String(),
                                           TRANS("Range")));
     addAndMakeVisible (m_rangeColumn.get());
-    m_rangeColumn->setFont (juce::Font (15.00f, juce::Font::plain).withTypefaceStyle ("Regular"));
+    m_rangeColumn->setFont (juce::Font (juce::FontOptions (15.00f, juce::Font::plain)).withTypefaceStyle ("Regular"));
     m_rangeColumn->setJustificationType (juce::Justification::centred);
     m_rangeColumn->setEditable (false, false, false);
     m_rangeColumn->setColour (juce::TextEditor::textColourId, juce::Colours::black);
@@ -71,7 +71,7 @@ RackTitleBar::RackTitleBar ()
     m_volumeColumn.reset (new juce::Label (juce::String(),
                                            TRANS("Volume")));
     addAndMakeVisible (m_volumeColumn.get());
-    m_volumeColumn->setFont (juce::Font (15.00f, juce::Font::plain).withTypefaceStyle ("Regular"));
+    m_volumeColumn->setFont (juce::Font (juce::FontOptions (15.00f, juce::Font::plain)).withTypefaceStyle ("Regular"));
     m_volumeColumn->setJustificationType (juce::Justification::centred);
     m_volumeColumn->setEditable (false, false, false);
     m_volumeColumn->setColour (juce::TextEditor::textColourId, juce::Colours::black);
@@ -82,7 +82,7 @@ RackTitleBar::RackTitleBar ()
     m_performanceLabel.reset (new juce::Label (juce::String(),
                                                TRANS("Performance")));
     addAndMakeVisible (m_performanceLabel.get());
-    m_performanceLabel->setFont (juce::Font (15.00f, juce::Font::plain).withTypefaceStyle ("Regular"));
+    m_performanceLabel->setFont (juce::Font (juce::FontOptions (15.00f, juce::Font::plain)).withTypefaceStyle ("Regular"));
     m_performanceLabel->setJustificationType (juce::Justification::centredLeft);
     m_performanceLabel->setEditable (false, false, false);
     m_performanceLabel->setColour (juce::TextEditor::textColourId, juce::Colours::black);
@@ -105,7 +105,7 @@ RackTitleBar::RackTitleBar ()
     m_songLabel.reset (new juce::Label (juce::String(),
                                         TRANS("Song")));
     addAndMakeVisible (m_songLabel.get());
-    m_songLabel->setFont (juce::Font (15.00f, juce::Font::plain).withTypefaceStyle ("Regular"));
+    m_songLabel->setFont (juce::Font (juce::FontOptions (15.00f, juce::Font::plain)).withTypefaceStyle ("Regular"));
     m_songLabel->setJustificationType (juce::Justification::centredLeft);
     m_songLabel->setEditable (false, false, false);
     m_songLabel->setColour (juce::TextEditor::textColourId, juce::Colours::black);
@@ -156,7 +156,7 @@ RackTitleBar::RackTitleBar ()
     m_tempoLabel.reset (new juce::Label (juce::String(),
                                          TRANS("BPM\n")));
     addAndMakeVisible (m_tempoLabel.get());
-    m_tempoLabel->setFont (juce::Font (15.00f, juce::Font::plain).withTypefaceStyle ("Regular"));
+    m_tempoLabel->setFont (juce::Font (juce::FontOptions (15.00f, juce::Font::plain)).withTypefaceStyle ("Regular"));
     m_tempoLabel->setJustificationType (juce::Justification::centredLeft);
     m_tempoLabel->setEditable (false, false, false);
     m_tempoLabel->setColour (juce::TextEditor::textColourId, juce::Colours::black);

@@ -66,7 +66,7 @@ SoundFontPlayerEditor::SoundFontPlayerEditor (AudioProcessor& processor)
     //[UserPreSize]
     m_table->SetList(((SoundFontPlayerAudioProcessor*)&processor)->GetList());
     m_preload = ((SoundFontPlayerAudioProcessor*)&processor)->GetPreload();
-    m_loadToggle->setToggleState(*m_preload, false);
+    m_loadToggle->setToggleState (*m_preload, juce::dontSendNotification);
     //[/UserPreSize]
 
     setSize (448, 400);

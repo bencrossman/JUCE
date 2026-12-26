@@ -114,7 +114,7 @@ RackRow::RackRow ()
     m_to.reset (new juce::Label (juce::String(),
                                  TRANS ("to")));
     addAndMakeVisible (m_to.get());
-    m_to->setFont (juce::Font (15.00f, juce::Font::plain).withTypefaceStyle ("Regular"));
+    m_to->setFont (juce::Font (juce::FontOptions (15.00f, juce::Font::plain)).withTypefaceStyle ("Regular"));
     m_to->setJustificationType (juce::Justification::centred);
     m_to->setEditable (false, false, false);
     m_to->setColour (juce::TextEditor::textColourId, juce::Colours::black);
@@ -184,7 +184,7 @@ RackRow::RackRow ()
                                       TRANS ("PLUGIN\n"
                                       "MISSING")));
     addAndMakeVisible (m_missing.get());
-    m_missing->setFont (juce::Font (15.00f, juce::Font::plain).withTypefaceStyle ("Regular"));
+    m_missing->setFont (juce::Font (juce::FontOptions (15.00f, juce::Font::plain)).withTypefaceStyle ("Regular"));
     m_missing->setJustificationType (juce::Justification::centred);
     m_missing->setEditable (false, false, false);
     m_missing->setColour (juce::TextEditor::textColourId, juce::Colours::black);

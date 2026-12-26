@@ -27,9 +27,9 @@
 #include "fluid_sys.h"
 
 #if SF3_SUPPORT
-#include <juce_audio_formats/codecs/oggvorbis/codec.h>
-#include <juce_audio_formats/codecs/oggvorbis/vorbisenc.h>
-#include <juce_audio_formats/codecs/oggvorbis/vorbisfile.h>
+#include <juce_audio_formats/codecs/vorbis/include/vorbis/codec.h>
+#include <juce_audio_formats/codecs/vorbis/include/vorbis/vorbisenc.h>
+#include <juce_audio_formats/codecs/vorbis/include/vorbis/vorbisfile.h>
 
 //#include "vorbis/codec.h"
 //#include "vorbis/vorbisenc.h"
