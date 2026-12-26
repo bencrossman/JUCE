@@ -708,7 +708,7 @@ void RackRow::Filter(int samples, int sampleRate, MidiBuffer &midiBuffer)
                             // remove note if in list
                             if (found != -1 && midi_message.isNoteOff())
                             {
-                                swap(m_notesDown[found], m_notesDown[m_notesDown.size() - 1]);
+                                std::swap(m_notesDown[found], m_notesDown[m_notesDown.size() - 1]);
                                 m_notesDown.pop_back();
 
                                 // Any change in notes reset arpeggiator

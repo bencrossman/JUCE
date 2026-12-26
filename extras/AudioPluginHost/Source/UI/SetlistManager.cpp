@@ -483,8 +483,8 @@ void SetlistManager::buttonClicked (juce::Button* buttonThatWasClicked)
 		auto index = m_setlist->getSelectedRow();
 		if (index > 0)
 		{
-			swap(m_setlistListModel->m_selectedSetlist->Song[index], m_setlistListModel->m_selectedSetlist->Song[index - 1]);
-			swap(m_setlistListModel->m_selectedSetlist->SongPtr[index], m_setlistListModel->m_selectedSetlist->SongPtr[index - 1]);
+			std::swap(m_setlistListModel->m_selectedSetlist->Song[index], m_setlistListModel->m_selectedSetlist->Song[index - 1]);
+			std::swap(m_setlistListModel->m_selectedSetlist->SongPtr[index], m_setlistListModel->m_selectedSetlist->SongPtr[index - 1]);
 			m_setlist->selectRow(index - 1);
 			m_setlist->updateContent();
 			m_setlist->repaint();
@@ -497,8 +497,8 @@ void SetlistManager::buttonClicked (juce::Button* buttonThatWasClicked)
 		auto index = m_setlist->getSelectedRow();
 		if (index != -1 && index < m_setlistListModel->m_selectedSetlist->Song.size() - 1)
 		{
-			swap(m_setlistListModel->m_selectedSetlist->Song[index], m_setlistListModel->m_selectedSetlist->Song[index + 1]);
-			swap(m_setlistListModel->m_selectedSetlist->SongPtr[index], m_setlistListModel->m_selectedSetlist->SongPtr[index + 1]);
+			std::swap(m_setlistListModel->m_selectedSetlist->Song[index], m_setlistListModel->m_selectedSetlist->Song[index + 1]);
+			std::swap(m_setlistListModel->m_selectedSetlist->SongPtr[index], m_setlistListModel->m_selectedSetlist->SongPtr[index + 1]);
 			m_setlist->selectRow(index + 1);
 			m_setlist->updateContent();
 			m_setlist->repaint();
@@ -683,8 +683,8 @@ void SetlistManager::buttonClicked (juce::Button* buttonThatWasClicked)
 		auto index = m_performancesInSongList->getSelectedRow();
 		if (index > 0)
 		{
-			swap(m_selectedSongListModel->m_selectedSong->Performance[index], m_selectedSongListModel->m_selectedSong->Performance[index - 1]);
-			swap(m_selectedSongListModel->m_selectedSong->PerformancePtr[index], m_selectedSongListModel->m_selectedSong->PerformancePtr[index - 1]);
+			std::swap(m_selectedSongListModel->m_selectedSong->Performance[index], m_selectedSongListModel->m_selectedSong->Performance[index - 1]);
+			std::swap(m_selectedSongListModel->m_selectedSong->PerformancePtr[index], m_selectedSongListModel->m_selectedSong->PerformancePtr[index - 1]);
 			m_performancesInSongList->selectRow(index - 1);
 			m_performancesInSongList->updateContent();
 			m_performancesInSongList->repaint();
@@ -697,8 +697,8 @@ void SetlistManager::buttonClicked (juce::Button* buttonThatWasClicked)
 		auto index = m_performancesInSongList->getSelectedRow();
 		if (index != -1 && index < m_selectedSongListModel->m_selectedSong->Performance.size() - 1)
 		{
-			swap(m_selectedSongListModel->m_selectedSong->Performance[index], m_selectedSongListModel->m_selectedSong->Performance[index + 1]);
-			swap(m_selectedSongListModel->m_selectedSong->PerformancePtr[index], m_selectedSongListModel->m_selectedSong->PerformancePtr[index + 1]);
+			std::swap(m_selectedSongListModel->m_selectedSong->Performance[index], m_selectedSongListModel->m_selectedSong->Performance[index + 1]);
+			std::swap(m_selectedSongListModel->m_selectedSong->PerformancePtr[index], m_selectedSongListModel->m_selectedSong->PerformancePtr[index + 1]);
 			m_performancesInSongList->selectRow(index + 1);
 			m_performancesInSongList->updateContent();
 			m_performancesInSongList->repaint();
@@ -1020,7 +1020,7 @@ void SetlistManager::SortSongs()
 		{
 			if (list[j].Name > list[j + 1].Name)
 			{
-				swap(list[j], list[j + 1]);
+				std::swap(list[j], list[j + 1]);
 			}
 		}
 	}
@@ -1034,7 +1034,7 @@ void SetlistManager::SortPerformances()
 		{
 			if (list[j].Name > list[j + 1].Name)
 			{
-				swap(list[j], list[j + 1]);
+				std::swap(list[j], list[j + 1]);
 			}
 		}
 	}

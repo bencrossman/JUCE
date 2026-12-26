@@ -814,7 +814,7 @@ void PluginGraph::PrintLCDScreen(MidiBuffer &output, int sample_number, const ch
 
 
 
-void OptimizeLines(string &songName1, string &songName2)
+void OptimizeLines(std::string &songName1, std::string &songName2)
 {
     bool line2free = (songName2 == "");
     while (songName1.size()>16 && line2free) // nothing on line 2 and line 1 is too long, try putting it to next line
@@ -849,7 +849,7 @@ void OptimizeLines(string &songName1, string &songName2)
 
 void PluginGraph::UpdateLCDScreen(MidiBuffer &output, int sample_number, int index)
 {
-    string songName1, songName2;
+    std::string songName1, songName2;
 
 
     PerformanceType* performance = NULL;
@@ -865,7 +865,7 @@ void PluginGraph::UpdateLCDScreen(MidiBuffer &output, int sample_number, int ind
 
     size_t found = songName2.find("|");
     if (found != -1)
-        songName2 = string(songName2.c_str() + found + 1);
+        songName2 = std::string(songName2.c_str() + found + 1);
     TrimRight(songName2);
 
     if (songName1 == songName2)

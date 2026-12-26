@@ -30,7 +30,6 @@ class Zone;
 class FilterGraph;
 class GraphEditorPanel;
 
-using namespace std;
 //[/Headers]
 
 
@@ -106,7 +105,7 @@ private:
     bool m_allowCC16 = false;
     bool m_manualPatchNames = false;
     bool m_hasPrograms = true;
-    vector<int> m_notesDown;
+    std::vector<int> m_notesDown;
     bool m_anyNotesDown;
     int m_arpeggiatorBeat;
     int m_lastNote;

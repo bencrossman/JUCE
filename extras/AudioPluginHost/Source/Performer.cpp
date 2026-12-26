@@ -114,7 +114,7 @@ void Performer::Import(const char *fileToLoad)
         if (mixer.Name == "SaveState" || mixer.Name == "Initial") // dont need these now
             continue;
 
-        string songName = mixer.Name;
+        std::string songName = mixer.Name;
         TrimRight(songName);
 
         PerformanceType performance;
@@ -271,7 +271,7 @@ void Performer::ResolveIDs()
                     Root.Performances.Performance[p].Zone[z].Device = &Root.Racks.Rack[d];
             if (Root.Performances.Performance[p].Zone[z].Device == NULL)
             {
-                swap(Root.Performances.Performance[p].Zone[z], Root.Performances.Performance[p].Zone.back());
+                std::swap(Root.Performances.Performance[p].Zone[z], Root.Performances.Performance[p].Zone.back());
                 Root.Performances.Performance[p].Zone.pop_back();
                 z--;
             }

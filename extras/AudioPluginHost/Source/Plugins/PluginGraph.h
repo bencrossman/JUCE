@@ -162,7 +162,7 @@ private:
     ScopedMessageBox messageBox;
 
     Performer m_performer;
-    string m_performerFilename;
+    std::string m_performerFilename;
     AudioProcessorGraph::Node::Ptr m_midiInNode;
     AudioProcessorGraph::Node::Ptr m_midiOutNode;
     AudioProcessorGraph::Node::Ptr m_audioInNode;

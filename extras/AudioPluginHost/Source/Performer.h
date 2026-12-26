@@ -8,7 +8,6 @@
 #include "ForteEmulator/ForteSDK/XmlArchive.h"
 #undef XmlAttribute
 
-using namespace std;
 
 extern void TrimRight(std::string& str, const char* chars2remove = " ");
 extern void Replace(std::string &result, const std::string& replaceWhat, const std::string& replaceWithWhat);
@@ -17,11 +16,11 @@ class Device
 {
 public:
     int ID;
-    string Name;
-    string PluginName;
-    string InitialStateVST;
-    string InitialStateAU;
-    vector<vector<string>> m_overridePatches;
+    std::string Name;
+    std::string PluginName;
+    std::string InitialStateVST;
+    std::string InitialStateAU;
+    std::vector<std::vector<std::string>> m_overridePatches;
     void *m_node = NULL;
     void *m_gainNode = NULL;
     void *m_midiFilterNode = NULL;
@@ -42,7 +41,7 @@ public:
         AR(PluginName, ForteXmlAttribute);
         if (ar.IsSaving())
         {
-            string str = InitialStateVST;
+            std::string str = InitialStateVST;
             if (InitialStateAU.size())
             {
                 str += "|" + InitialStateAU;
@@ -79,7 +78,7 @@ class KeyMidiFile
 {
 public:
     int Note = 0;
-    string Path;
+    std::string Path;
 
     template<class A>
     void Serialize (A& ar)
@@ -103,8 +102,8 @@ public:
     int Transpose;
     int LowKey;
     int HighKey;
-    string OverrideState;
-    vector<KeyMidiFile> KeyMidiFiles;
+    std::string OverrideState;
+    std::vector<KeyMidiFile> KeyMidiFiles;
 
 	template<class A>
 	void Serialize(A& ar)
@@ -133,9 +132,9 @@ class PerformanceType
 {
 public:
     int ID;
-    string Name;
+    std::string Name;
     float Tempo;
-    vector<Zone> Zone;
+    std::vector<Zone> Zone;
 
     PerformanceType()
     {
@@ -181,9 +180,9 @@ class Song
 {
 public:
     int ID;
-    string Name;
-    vector<Integer> Performance;
-    vector<PerformanceType*> PerformancePtr;
+    std::string Name;
+    std::vector<Integer> Performance;
+    std::vector<PerformanceType*> PerformancePtr;
 
 	template<class A>
 	void Serialize(A& ar)
@@ -198,9 +197,9 @@ class SetList
 {
 public:
 	int ID;
-    string Name;
-    vector<Song*> SongPtr;
-    vector<Integer> Song;
+    std::string Name;
+    std::vector<Song*> SongPtr;
+    std::vector<Integer> Song;
 
 	template<class A>
 	void Serialize(A& ar)
@@ -214,7 +213,7 @@ public:
 class RacksType
 {
 public:
-    vector<Device> Rack;
+    std::vector<Device> Rack;
     template<class A>
     void Serialize(A& ar)
     {
@@ -241,7 +240,7 @@ public:
 class SetListsType
 {
 public:
-    vector<SetList> SetList;
+    std::vector<SetList> SetList;
     template<class A>
     void Serialize(A& ar)
     {
@@ -252,7 +251,7 @@ public:
 class SongsType
 {
 public:
-    vector<Song> Song;
+    std::vector<Song> Song;
     template<class A>
     void Serialize(A& ar)
     {
@@ -263,7 +262,7 @@ public:
 class PerformancesType
 {
 public:
-    vector<PerformanceType> Performance;
+    std::vector<PerformanceType> Performance;
     template<class A>
     void Serialize(A& ar)
     {
