@@ -183,7 +183,7 @@ int ResourceEditorPanel::getColumnAutoSizeWidth (int columnId)
         else if (columnId == 3)
             text = File::descriptionOfSizeInBytes ((int64) r->data.getSize());
 
-        widest = jmax (widest, f.getStringWidth (text));
+        widest = jmax (widest, GlyphArrangement::getStringWidthInt (f, text));
     }
 
     return widest + 10;
