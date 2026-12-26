@@ -129,18 +129,18 @@ public:
     {
         String s;
 
-        s << "juce::Font ("
+        s << "juce::Font (juce::FontOptions ("
           << getTypefaceNameCode (typefaceName)
           << CodeHelpers::floatLiteral (font.getHeight(), 2)
           << ", ";
 
         if (font.getAvailableStyles().contains (font.getTypefaceStyle()))
-            s << "juce::Font::plain).withTypefaceStyle ("
+            s << "juce::Font::plain)).withTypefaceStyle ("
               << CodeHelpers::stringLiteral (font.getTypefaceStyle())
               << ")";
         else
             s << getFontStyleCode (font)
-              << ")";
+              << "))";
 
         if (! approximatelyEqual (font.getExtraKerningFactor(), 0.0f))
             s << ".withExtraKerningFactor ("
