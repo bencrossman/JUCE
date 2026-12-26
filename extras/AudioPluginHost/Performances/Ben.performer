@@ -103,7 +103,6 @@
             <Song ID="-1197047045" />
             <Song ID="2007312286" />
             <Song ID="26813361" />
-            <Song ID="1868386257" />
             <Song ID="-139239702" />
             <Song ID="-1653456889" />
             <Song ID="361518934" />
@@ -2246,13 +2245,13 @@
         </Performance>
         <Performance ID="1187282638" Name="Money Money Money|In A">
             <Zone DeviceID="-1973686393" Program="29" Volume="-9"></Zone>
-            <Zone DeviceID="-699955187" Bank="1" Program="47" Volume="-5"></Zone>
-            <Zone DeviceID="627145948" Program="0" Volume="-1"></Zone>
+            <Zone DeviceID="-699955187" Bank="1" Program="47" Volume="-6"></Zone>
+            <Zone DeviceID="627145948" Program="0" Volume="1"></Zone>
         </Performance>
         <Performance ID="1016986167" Name="Money Money Money|In Bbm!!!">
             <Zone DeviceID="-1973686393" Program="29" Volume="-9" Transpose="1"></Zone>
-            <Zone DeviceID="-699955187" Bank="1" Program="47" Volume="-5" Transpose="1"></Zone>
-            <Zone DeviceID="627145948" Program="0" Volume="-1" Transpose="1"></Zone>
+            <Zone DeviceID="-699955187" Bank="1" Program="47" Volume="-6" Transpose="1"></Zone>
+            <Zone DeviceID="627145948" Program="0" Volume="1" Transpose="1"></Zone>
         </Performance>
         <Performance ID="-275725803" Name="Moves like jagger|">
             <Zone DeviceID="1555279137" Bank="26" Program="99" Volume="12" Transpose="24" LowKey="48"></Zone>
@@ -2630,15 +2629,15 @@
             <Zone DeviceID="-699955187" Bank="12" Program="40" Volume="-2" LowKey="60"></Zone>
         </Performance>
         <Performance ID="-179497071" Name="Summer Night City|Bridge/Chorus">
-            <Zone DeviceID="-1973686393" Program="32" Volume="-3" Transpose="12" HighKey="59"></Zone>
-            <Zone DeviceID="-1202024641" Program="17" NoteMode="4" LowKey="60"></Zone>
+            <Zone DeviceID="-1973686393" Program="32" Volume="3" Transpose="12" HighKey="59"></Zone>
+            <Zone DeviceID="-1202024641" Program="17" Volume="3" NoteMode="4" LowKey="60"></Zone>
         </Performance>
         <Performance ID="-1269674436" Name="Summer Night City|Intro">
             <Zone DeviceID="-1973686393" Program="32" Volume="-1" HighKey="108"></Zone>
         </Performance>
         <Performance ID="-1107446628" Name="Summer Night City|Piano">
-            <Zone DeviceID="627145948" Program="4" Transpose="12" HighKey="59"></Zone>
-            <Zone DeviceID="-1202024641" Program="17" NoteMode="4" LowKey="60"></Zone>
+            <Zone DeviceID="627145948" Program="4" Volume="4" Transpose="12" HighKey="59"></Zone>
+            <Zone DeviceID="-1202024641" Program="17" Volume="4" NoteMode="4" LowKey="60"></Zone>
         </Performance>
         <Performance ID="-628506110" Name="Summer of 69|">
             <Zone DeviceID="-1202024641" Program="17" Transpose="12"></Zone>
@@ -2689,7 +2688,7 @@
             <Zone DeviceID="-1202024641" Program="17" Volume="3" LowKey="60" HighKey="91"></Zone>
             <Zone DeviceID="522416168" Program="103" Volume="5" Transpose="-12" LowKey="60" HighKey="91"></Zone>
             <Zone DeviceID="1317557824" Program="32" Volume="-5" Transpose="24" LowKey="35" HighKey="59"></Zone>
-            <Zone DeviceID="-699955187" Bank="16" Program="1" NoteMode="4" Transpose="-12" LowKey="92"></Zone>
+            <Zone DeviceID="-699955187" Bank="16" Program="1" Volume="6" NoteMode="4" Transpose="-12" LowKey="92"></Zone>
             <Zone DeviceID="-985547765" Program="15" NoteMode="4" Transpose="24" HighKey="34"></Zone>
         </Performance>
         <Performance ID="1688367010" Name="Take Me Back|">
